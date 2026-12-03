@@ -6,7 +6,6 @@ import psycopg2
 import funcoes as f
     
 def title():
-    st.set_page_config(page_title="ChatRAD", page_icon="🤖")
     st.markdown(
         "<h1 style='text-align: center'>Chat<span style='color:blue;'>RAD</span>: Assistente de Análise de Radiografias Torácicas 🩻</h1>", 
         unsafe_allow_html=True
@@ -46,7 +45,7 @@ def create_ballon(type_user, image, message):
 
 def get_rasa_responses(prompt):
     # Definição do endereço do RASA
-    rasa_url = "http://localhost:5005/webhooks/rest/webhook"
+    rasa_url = "http://127.0.0.1:5005/webhooks/rest/webhook"
     sender = str(st.session_state.get("usuario_id", "user_1"))
     payload = {"sender": sender, "message": prompt}
 
@@ -59,7 +58,7 @@ def get_rasa_responses(prompt):
 
 def get_service_entity():
     sender = str(st.session_state.get("usuario_id", "user_1"))
-    url = f"http://localhost:5005/conversations/{sender}/tracker"
+    url = f"http://127.0.0.1:5005/conversations/{sender}/tracker"
     try:
         response = requests.get(url)
         data = response.json()
@@ -76,7 +75,7 @@ def get_service_entity():
     
 def get_service_intent():
     sender = str(st.session_state.get("usuario_id", "user_1"))
-    url = f"http://localhost:5005/conversations/{sender}/tracker"
+    url = f"http://127.0.0.1:5005/conversations/{sender}/tracker"
     try:
         response = requests.get(url)
         data = response.json()
@@ -116,6 +115,7 @@ def send_feedback(cursor, c):
                 st.error(f"Erro ao enviar feedback: {e}")
 
 def main():
+    st.set_page_config(page_title="ChatRAD", page_icon="🤖")
     c = f.conexao()
     cursor = c.cursor()
     botao_logout()
@@ -137,7 +137,7 @@ def main():
             create_ballon(m["sender"], "https://cdn-icons-png.flaticon.com/512/10817/10817299.png", m["message"])
             if "buttons" in m:
                 for btn in m["buttons"]:
-                    if st.button(btn["title"], width="stretch", key=f"{btn['payload']}_{i}"):
+                    if st.button(btn["title"], use_container_width=True, key=f"{btn['payload']}_{i}"):
                         store_message("user", btn["title"])
                         response = get_rasa_responses(btn["payload"])
                         for r in response:

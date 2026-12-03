@@ -1,0 +1,76 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ChatRAD: Rasa Server (WSL)",
+      "type": "process",
+      "command": "wsl.exe",
+      "args": [
+        "-d",
+        "Ubuntu",
+        "--cd",
+        "${workspaceFolder}",
+        "--exec",
+        "/home/cardo/chatrad-venv/bin/rasa",
+        "run",
+        "--enable-api",
+        "--cors",
+        "*"
+      ],
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "ChatRAD: Rasa Actions (WSL)",
+      "type": "process",
+      "command": "wsl.exe",
+      "args": [
+        "-d",
+        "Ubuntu",
+        "--cd",
+        "${workspaceFolder}",
+        "--exec",
+        "/home/cardo/chatrad-venv/bin/rasa",
+        "run",
+        "actions"
+      ],
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "ChatRAD: Streamlit UI",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "streamlit",
+        "run",
+        "ui/cadastro.py"
+      ],
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "ChatRAD: Rodar Tudo",
+      "dependsOn": [
+        "ChatRAD: Rasa Server (WSL)",
+        "ChatRAD: Rasa Actions (WSL)",
+        "ChatRAD: Streamlit UI"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    }
+  ]
+}
